@@ -1,0 +1,204 @@
+/* basic reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f2f2f2;
+  color: #222;
+}
+
+/* header */
+header {
+  background-color: #7a1f3d;
+  color: white;
+  text-align: center;
+  padding: 25px 10px;
+}
+
+header h1 {
+  font-size: 30px;
+}
+
+/* navbar */
+nav {
+  background-color: #333;
+  text-align: center;
+  padding: 10px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 12px;
+}
+
+nav a:hover {
+  color: gold;
+}
+
+/* image placeholders (grey boxes until you add real images) */
+.image-box {
+  background-color: #ddd;
+  border: 2px dashed #888;
+  color: #555;
+  text-align: center;
+  padding: 20px;
+  margin-bottom: 15px;
+}
+
+.banner {
+  height: 220px;
+  line-height: 180px;
+  margin-bottom: 0;
+}
+
+.small {
+  height: 150px;
+  line-height: 110px;
+}
+
+/* when you add real images they will fit like this */
+img {
+  width: 100%;
+  display: block;
+  margin-bottom: 15px;
+}
+
+/* main container */
+.container {
+  width: 90%;
+  max-width: 800px;
+  margin: 20px auto;
+}
+
+section {
+  background-color: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+section h2 {
+  color: #7a1f3d;
+  margin-bottom: 15px;
+}
+
+section h3 {
+  margin-top: 12px;
+}
+
+/* form */
+label {
+  display: block;
+  margin-top: 10px;
+  margin-bottom: 4px;
+  font-weight: bold;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #999;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+input[type="radio"] {
+  margin-left: 10px;
+}
+
+button {
+  background-color: #7a1f3d;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  margin-top: 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  background-color: #5a1530;
+}
+
+/* messages */
+.msg {
+  color: red;
+  margin-top: 10px;
+}
+
+.success {
+  color: green;
+}
+
+.note {
+  font-size: 13px;
+  color: #666;
+  margin-top: 8px;
+}
+
+/* table */
+table {
+  width: 100%;
+  margin-top: 15px;
+  border-collapse: collapse;
+}
+
+td {
+  border: 1px solid #ccc;
+  padding: 8px;
+}
+
+/* lists */
+ul {
+  margin-left: 20px;
+  margin-top: 5px;
+}
+
+li {
+  margin-bottom: 4px;
+}
+
+#guestList li button {
+  padding: 3px 8px;
+  margin-top: 0;
+  margin-left: 10px;
+  font-size: 12px;
+}
+
+#summary {
+  margin-top: 15px;
+  line-height: 1.8;
+}
+
+footer {
+  background-color: #333;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+
+/* for mobile screens */
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 22px;
+  }
+
+  nav a {
+    display: inline-block;
+    margin: 5px 8px;
+  }
+
+  .banner {
+    height: 150px;
+    line-height: 110px;
+  }
+}
