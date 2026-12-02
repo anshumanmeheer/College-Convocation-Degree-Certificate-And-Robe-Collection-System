@@ -23,10 +23,6 @@
     <a href="#confirm">Confirm</a>
   </nav>
 
- 
-    
-  </div>
-
   <div class="container">
 
     <!-- 1. REGISTRATION FORM -->
@@ -36,7 +32,7 @@
       <label>Full Name</label>
       <input type="text" id="name" placeholder="Enter your name">
 
-      <label>Enrollment Number</label>
+      <label>Registration Number</label>
       <input type="text" id="enroll" placeholder="Enter enrollment number">
 
       <label>Degree</label>
@@ -56,8 +52,7 @@
       <input type="radio" name="attend" value="Yes"> Yes
       <input type="radio" name="attend" value="No"> No
 
-      <p id="regMsg" class="msg"></p>
-      <button onclick="saveDetails()">Save Details</button>
+      <p class="note">All registration fields are required.</p>
     </section>
 
     <!-- 2. ROBE SELECTOR -->
@@ -68,19 +63,17 @@
       
 
       <label>Select your size</label>
-      <select id="size" onchange="calculateFee()">
+      <select id="size">
         <option value="">-- Select Size --</option>
         <option value="S">S</option>
         <option value="M">M</option>
         <option value="L">L</option>
         <option value="XL">XL</option>
       </select>
+    
 
-      <table>
-        <tr><td>Robe Rent</td><td id="rent">Rs 0</td></tr>
-        <tr><td>Security Deposit</td><td id="deposit">Rs 0</td></tr>
-        <tr><td><b>Total</b></td><td id="total"><b>Rs 0</b></td></tr>
-      </table>
+      
+    
       <p class="note">Security deposit is refundable when you return the robe.</p>
     </section>
 
@@ -98,12 +91,19 @@
         <option>Brother</option>
         <option>Sister</option>
         <option>Other</option>
+        </select>
+        <label>Guest Name</label>
+      <input type="text" id="gname" placeholder="Enter guest name">
+
+      <label>Relation</label>
+      <select id="grelation">
+        <option>Father</option>
+        <option>Mother</option>
+        <option>Brother</option>
+        <option>Sister</option>
+        <option>Other</option>
       </select>
-
-      <p id="guestMsg" class="msg"></p>
-      <button onclick="saveDetails()">Add Guest</button>
-
-      <ul id="guestList"></ul>
+      <button>Generate pass</button>
     </section>
 
     <!-- 4. CEREMONY GUIDE -->
@@ -140,14 +140,16 @@
 
     <!-- 5. CONFIRM -->
     <section id="confirm">
-      
-<button >confirm</button>
-      
+      <p id="confirmMsg" class="msg"></p>
+      <div id="summary"></div>
+      <button type="button" onclick="confirmDetails()">Confirm Details</button>
     </section>
+  </div>
+
   <footer>
     <p>College Convocation Portal - University Project</p>
   </footer>
 
-  <script src="js/script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

@@ -1,158 +1,80 @@
-// variables to store the data
-var studentData = null;
-var selectedSize = "";
-var guests = [];
-var rent = 200;
-
-// deposit for each size
-var depositFee = {
+var robeRent = 200;
+var depositFees = {
   S: 800,
   M: 900,
   L: 1000,
   XL: 1100
 };
 
-// ---------- 1. save registration details ----------
-function saveDetails() {
-  var name = document.getElementById("name").value;
-  var enroll = document.getElementById("enroll").value;
+function updateRobeCalculation() {
+  var size = document.getElementById("size").value;
+  var rentElement = document.getElementById("rent");
+  var depositElement = document.getElementById("deposit");
+  var totalElement = document.getElementById("total");
+
+  if (size === "") {
+    rentElement.innerHTML = "Rs 0";
+    depositElement.innerHTML = "Rs 0";
+    totalElement.innerHTML = "<b>Rs 0</b>";
+    return;
+  }
+
+  var deposit = depositFees[size];
+  var total = robeRent + deposit;
+
+  rentElement.innerHTML = "Rs " + robeRent;
+  depositElement.innerHTML = "Rs " + deposit;
+  totalElement.innerHTML = "<b>Rs " + total + "</b>";
+}
+
+document.getElementById("size").addEventListener("change", updateRobeCalculation);
+document.getElementById("calculatePrice").addEventListener("click", updateRobeCalculation);
+
+function confirmDetails() {
+  var msg = document.getElementById("confirmMsg");
+  var summary = document.getElementById("summary");
+
+  var name = document.getElementById("name").value.trim();
+  var enroll = document.getElementById("enroll").value.trim();
   var degree = document.getElementById("degree").value;
   var cgpa = document.getElementById("cgpa").value;
   var attend = document.querySelector('input[name="attend"]:checked');
-  var msg = document.getElementById("regMsg");
-
-  msg.className = "msg";
-
-  if (name == "" || enroll == "" || degree == "" || cgpa == "") {
-    msg.innerHTML = "Please fill all the fields.";
-    return;
-  }
-
-  if (cgpa < 0 || cgpa > 10) {
-    msg.innerHTML = "CGPA should be between 0 and 10.";
-    return;
-  }
-
-  if (attend == null) {
-    msg.innerHTML = "Please select attendance.";
-    return;
-  }
-
-  if (attend.value == "No") {
-    msg.innerHTML = "Only students who attend can take a robe and guest pass.";
-    return;
-  }
-
-  studentData = {
-    name: name,
-    enroll: enroll,
-    degree: degree,
-    cgpa: cgpa,
-    attend: attend.value
-  };
-
-  msg.className = "msg success";
-  msg.innerHTML = "Details saved!";
-}
-
-// ---------- 2. robe size and fee ----------
-function calculateFee() {
-  selectedSize = document.getElementById("size").value;
-
-  if (selectedSize == "") {
-    document.getElementById("rent").innerHTML = "Rs 0";
-    document.getElementById("deposit").innerHTML = "Rs 0";
-    document.getElementById("total").innerHTML = "<b>Rs 0</b>";
-    return;
-  }
-
-  var deposit = depositFee[selectedSize];
-  var total = rent + deposit;
-
-  document.getElementById("rent").innerHTML = "Rs " + rent;
-  document.getElementById("deposit").innerHTML = "Rs " + deposit;
-  document.getElementById("total").innerHTML = "<b>Rs " + total + "</b>";
-}
-
-// ---------- 3. guest pass ----------
-function addGuest() {
-  var gname = document.getElementById("gname").value;
+  var size = document.getElementById("size").value;
+  var guestName = document.getElementById("gname").value.trim();
   var relation = document.getElementById("grelation").value;
-  var msg = document.getElementById("guestMsg");
-
-  msg.innerHTML = "";
-
-  if (gname == "") {
-    msg.innerHTML = "Please enter guest name.";
-    return;
-  }
-
-  // max 2 guests only
-  if (guests.length >= 2) {
-    msg.innerHTML = "You can add only 2 guests.";
-    return;
-  }
-
-  guests.push({ name: gname, relation: relation });
-  document.getElementById("gname").value = "";
-  showGuests();
-}
-
-function showGuests() {
-  var list = document.getElementById("guestList");
-  list.innerHTML = "";
-
-  for (var i = 0; i < guests.length; i++) {
-    list.innerHTML += "<li>" + guests[i].name + " (" + guests[i].relation + ")" +
-      " <button onclick='removeGuest(" + i + ")'>Remove</button></li>";
-  }
-}
-
-function removeGuest(index) {
-  guests.splice(index, 1);
-  showGuests();
-}
-
-// ---------- 5. confirm everything ----------
-function confirmAll() {
-  var msg = document.getElementById("confirmMsg");
-  var summary = document.getElementById("summary");
 
   msg.className = "msg";
   summary.innerHTML = "";
 
-  if (studentData == null) {
-    msg.innerHTML = "Please save your details first (Step 1).";
+  if (name === "" || enroll === "" || degree === "" || cgpa === "" || attend === null || size === "") {
+    msg.innerHTML = "Please complete all required details before confirmation.";
     return;
   }
 
-  if (selectedSize == "") {
-    msg.innerHTML = "Please select a robe size (Step 2).";
+  if (Number(cgpa) < 0 || Number(cgpa) > 10) {
+    msg.innerHTML = "CGPA should be between 0 and 10.";
     return;
   }
 
-  var deposit = depositFee[selectedSize];
-  var guestText = "No guests";
-
-  if (guests.length > 0) {
-    guestText = "";
-    for (var i = 0; i < guests.length; i++) {
-      guestText += guests[i].name + " (" + guests[i].relation + ")";
-      if (i < guests.length - 1) {
-        guestText += ", ";
-      }
-    }
+  if (attend.value === "No") {
+    msg.innerHTML = "Only students who attend the ceremony can confirm the registration.";
+    return;
   }
+
+  var totalPayment = robeRent + depositFees[size];
 
   msg.className = "msg success";
-  msg.innerHTML = "Registration confirmed. See you at the ceremony!";
+  msg.innerHTML = "Registration confirmed. Please verify the details below.";
 
   summary.innerHTML =
-    "<b>Name:</b> " + studentData.name + "<br>" +
-    "<b>Enrollment No:</b> " + studentData.enroll + "<br>" +
-    "<b>Degree:</b> " + studentData.degree + "<br>" +
-    "<b>CGPA:</b> " + studentData.cgpa + "<br>" +
-    "<b>Robe Size:</b> " + selectedSize + "<br>" +
-    "<b>Total to Pay:</b> Rs " + (rent + deposit) + "<br>" +
-    "<b>Guests:</b> " + guestText;
+    "<b>Name:</b> " + name + "<br>" +
+    "<b>Enrollment No:</b> " + enroll + "<br>" +
+    "<b>Degree:</b> " + degree + "<br>" +
+    "<b>CGPA:</b> " + cgpa + "<br>" +
+    "<b>Attendance:</b> " + attend.value + "<br>" +
+    "<b>Robe Size:</b> " + size + "<br>" +
+    "<b>Robe Rent:</b> Rs " + robeRent + "<br>" +
+    "<b>Security Deposit:</b> Rs " + depositFees[size] + "<br>" +
+    "<b>Total to Pay:</b> Rs " + totalPayment + "<br>" +
+    "<b>Guest:</b> " + (guestName === "" ? "No guest" : guestName + " (" + relation + ")");
 }
